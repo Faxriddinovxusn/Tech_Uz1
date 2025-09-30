@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tech_uz1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0f2027;
+      --bg2: #2c5364;
+      --bg3: #7c4dff;
+      --bg4: #00eaff;
+      --card-bg: rgba(20,28,48,0.92);
+      --card-glow: #00eaff;
+      --accent: #00eaff;
+      --radius: 18px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.18);
+      --font: 'Inter', 'Poppins', Arial, sans-serif;
+    }
+    html,body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 40%, var(--bg3) 80%, var(--bg4) 100%);
+      min-height: 100vh;
+      color: #eaf6ff;
+      box-sizing: border-box;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 0 16px;
+      flex: 1 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .site-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #00eaff 30%, #7c4dff 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 18px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(.2,.9,.4,1), box-shadow 0.22s;
+      animation: float 6s ease-in-out infinite;
+    }
+    .card:nth-child(2) { animation-delay: .2s }
+    .card:nth-child(3) { animation-delay: .4s }
+    .card:nth-child(4) { animation-delay: .6s }
+    .card:nth-child(5) { animation-delay: .8s }
+    .card:nth-child(6) { animation-delay: 1s }
+    .card:nth-child(7) { animation-delay: 1.2s }
+    @keyframes float {
+      0% { transform: translateY(0);}
+      50% { transform: translateY(-10px);}
+      100% { transform: translateY(0);}
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.025);
+      box-shadow: 0 12px 40px 0 rgba(0,234,255,0.18), 0 2px 16px 0 #7c4dff33;
+    }
+    .card-img {
+      width: 100%;
+      max-width: 180px;
+      aspect-ratio: 4/3;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 16px 0 #00eaff22;
+      transition: transform 0.5s cubic-bezier(.2,.9,.4,1), box-shadow 0.3s;
+    }
+    .card:hover .card-img {
+      transform: scale(1.07);
+      box-shadow: 0 4px 32px 0 #00eaff55;
+    }
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .card-desc {
+      font-size: 1rem;
+      color: #b6d6f6;
+      text-align: center;
+      margin-bottom: 18px;
+      min-height: 48px;
+    }
+    .card-btn {
+      display: inline-block;
+      padding: 10px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #00eaff 40%, #7c4dff 100%);
+      color: #181c2a;
+      cursor: pointer;
+      box-shadow: 0 2px 16px 0 #00eaff33;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      outline: none;
+      text-decoration: none;
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+    .card-btn:hover, .card-btn:focus {
+      transform: scale(1.07);
+      box-shadow: 0 0 16px 2px #00eaff99, 0 2px 16px 0 #7c4dff55;
+      background: linear-gradient(90deg, #7c4dff 10%, #00eaff 90%);
+      color: #fff;
+    }
+    .telegram-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 36px auto;
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #00eaff 40%, #7c4dff 100%);
+      color: #181c2a;
+      text-decoration: none;
+      box-shadow: 0 2px 16px 0 #00eaff33;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      border: none;
+      width: max-content;
+    }
+    .telegram-btn:hover, .telegram-btn:focus {
+      transform: scale(1.07);
+      box-shadow: 0 0 16px 2px #00eaff99, 0 2px 16px 0 #7c4dff55;
+      background: linear-gradient(90deg, #7c4dff 10%, #00eaff 90%);
+      color: #fff;
+    }
+    .telegram-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    footer {
+      text-align: center;
+      color: #b6d6f6;
+      font-size: 1rem;
+      padding: 18px 0 12px 0;
+      letter-spacing: 0.5px;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 18px 4vw 0 4vw; }
+      .site-title { font-size: 2rem; }
+      .grid { gap: 18px; }
+      .card { padding: 16px 8px 18px 8px; }
+      .card-img { max-width: 140px; }
+    }
+    @media (max-width: 480px) {
+      .site-title { font-size: 1.3rem; }
+      .card-title { font-size: 1rem; }
+      .card-desc { font-size: 0.95rem; }
+      .telegram-btn { font-size: 1rem; padding: 10px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="site-title">Tech_uz1</div>
+    </header>
+    <main>
+      <div class="grid">
+        <div class="card">
+          <img class="card-img" src="tesla.jpg" alt="Tesla">
+          <div class="card-title">Tesla</div>
+          <div class="card-desc">Innovative electric vehicles, energy storage, and AI-driven technology shaping the future of mobility.</div>
+          <a class="card-btn" href="https://www.tesla.com" target="_blank" rel="noopener">Official Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="nvidia.jpg" alt="NVIDIA">
+          <div class="card-title">NVIDIA</div>
+          <div class="card-desc">World leader in GPU computing, AI hardware, and software powering gaming, data centers, and research.</div>
+          <a class="card-btn" href="https://www.nvidia.com" target="_blank" rel="noopener">Official Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="gta.jpg" alt="GTA">
+          <div class="card-title">GTA</div>
+          <div class="card-desc">Grand Theft Auto: Iconic open-world action-adventure game series by Rockstar Games.</div>
+          <a class="card-btn" href="https://www.rockstargames.com" target="_blank" rel="noopener">Official Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="iphone.jpg" alt="iPhone">
+          <div class="card-title">iPhone</div>
+          <div class="card-desc">Apple's flagship smartphone, renowned for design, performance, and a seamless ecosystem.</div>
+          <a class="card-btn" href="https://www.apple.com/iphone" target="_blank" rel="noopener">Official Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="xiomi.jpg" alt="Xiaomi">
+          <div class="card-title">Xiaomi</div>
+          <div class="card-desc">Leading global electronics brand, delivering innovative smartphones and smart devices.</div>
+          <a class="card-btn" href="https://www.mi.com" target="_blank" rel="noopener">Official Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="kia.jpg" alt="Kia">
+          <div class="card-title">Kia</div>
+          <div class="card-desc">Progressive automotive manufacturer, blending technology, design, and sustainability.</div>
+          <a class="card-btn" href="https://www.kia.com" target="_blank" rel="noopener">Official Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="open.jpg" alt="OpenAI">
+          <div class="card-title">OpenAI</div>
+          <div class="card-desc">AI research and deployment company, advancing digital intelligence for the benefit of humanity.</div>
+          <a class="card-btn" href="https://openai.com" target="_blank" rel="noopener">Official Site</a>
+        </div>
+        <div class="card">
+          <img class="card-img" src="insta.jpg" alt="Instagram Tech_uz1">
+          <div class="card-title">Instagram — Tech_uz1</div>
+          <div class="card-desc">Follow us on Instagram for the latest tech news, updates, and exclusive content from Tech_uz1.</div>
+          <a class="card-btn" href="https://www.instagram.com/tech_uz1?igsh=MXg1dnl0azNxc3ZhNw==" target="_blank" rel="noopener">Instagram Page</a>
+        </div>
+      </div>
+    </main>
+    <a class="telegram-btn" href="https://t.me/Tech_uz1" target="_blank" rel="noopener">
+      <svg class="telegram-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path d="M17.5 7.5L15.5 17.5C15.5 17.5 15.25 18 14.75 18C14.5 18 14.25 17.75 14 17.5L11.5 15.5L10.5 16.5C10.5 16.5 10.5 16.75 10.25 16.75C10 16.75 10 16.5 10 16.5L9.5 13.5L15.5 8.5C15.5 8.5 15.75 8.25 15.5 8C15.25 7.75 14.75 8 14.75 8L7.5 10.5C7.5 10.5 7 10.75 7 11.25C7 11.75 7.75 12 7.75 12L10 12.75L13.5 15.5C13.5 15.5 13.75 15.75 14 15.5C14.25 15.25 14 15 14 15L11.5 12.5L17.5 7.5Z" fill="#fff"/></svg>
+      Telegram
+    </a>
+  </div>
+  <footer>
+    © Nurilloh ustoz. 100 bal ga arziydi endi uy ishi
+  </footer>
+</body>
+</html>
